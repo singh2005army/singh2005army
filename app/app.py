@@ -1,11 +1,15 @@
 import streamlit as st
 import pandas as pd
-import joblib
 import numpy as np
+from pathlib import Path
+import joblib
 
 # Load assets
-model = joblib.load("../models/churn_model.pkl")
-model_columns = joblib.load("../models/model_columns.pkl")
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_DIR = BASE_DIR / "models"
+
+model = joblib.load(MODEL_DIR / "churn_model.pkl")
+model_columns = joblib.load(MODEL_DIR / "model_columns.pkl")
 
 st.set_page_config(page_title="Churn Predictor", layout="wide")
 
