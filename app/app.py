@@ -62,19 +62,25 @@ def preprocess_input(data_dict, model_cols):
 
 if st.button("Analyze Customer"):
     processed_data = preprocess_input(input_dict, model_columns)
-    
+
     # Make Prediction
-    prediction = model.predict(processed_data)[0]
     probability = model.predict_proba(processed_data)[0][1]
 
     st.divider()
-    
-    if prediction == 1:
-        st.error(f"### ⚠️ High Risk: Customer likely to Churn")
-        st.write(f"Churn Probability: **{probability:.2%}**")
+
+    if probability >= 0.70:
+        st.error("### ⚠️ High Risk: Customer likely to Churn")
+    elif probability >= 0.40:
+        st.warning("### 🟠 Medium Risk: Customer may Churn")
     else:
-        st.success(f"### ✅ Low Risk: Customer likely to Stay")
-        st.write(f"Churn Probability: **{probability:.2%}**")
+        st.success("### ✅ Low Risk: Customer likely to Stay")
+
+    st.write(f"Churn Probability: **{probability:.2%}**")
 
     # Display some insights
-    st.info("💡 **Strategy:** " + ("Offer a long-term contract discount." if contract == "Month-to-month" else "Maintain current relationship quality."))
+    if contract == "Month-to-month":
+        strategy = "Offer a long-term contract discount."
+    else:
+        strategy = "Maintain current relationship quality."
+
+    st.info(f"💡 **Strategy:** {strategy}")
